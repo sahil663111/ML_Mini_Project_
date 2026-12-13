@@ -1,0 +1,1 @@
+{"name":"orbital-qm9-lab","private":true,"type":"module","scripts":{"check":"node --check frontend/app.js && node --check frontend/comparisons.js && node --check frontend/molecule3d.js"}}

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: orbital-molecular-lab
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
