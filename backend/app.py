@@ -3,9 +3,11 @@
 import csv
 import io
 import json
+import os
 import sqlite3
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal
 
 import joblib
@@ -21,7 +23,7 @@ from .chemistry import DESCRIPTORS, FEATURES, describe, drawing, geometry, parse
 from .comparisons import BANDS, COMPARISONS, band_probabilities, manifest_hash
 from .train import ARTIFACTS, ROOT
 
-DB = ARTIFACTS / "history.sqlite"
+DB = Path("/tmp/history.sqlite") if os.environ.get("VERCEL") else ARTIFACTS / "history.sqlite"
 
 
 def connect():
